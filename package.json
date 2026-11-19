@@ -9,22 +9,49 @@
     "./client": "./client.js",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "README.zh.md"],
-  "scripts": { "test": "node --test test.mjs" },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.zh.md"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
   "license": "MIT",
-  "keywords": ["deepseek-harness", "dsh-plugin", "plugin-manager", "mcp", "sidebar"],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "plugin-manager",
+    "mcp",
+    "sidebar"
+  ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web" }
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": "^0.1.2-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.5",
     "dsh-better-sidebar": "*"
   },
   "peerDependenciesMeta": {
-    "dsh-better-sidebar": { "optional": true }
+    "dsh-better-sidebar": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Attiv/dsh-plugin-switch.git"
+  },
+  "homepage": "https://github.com/Attiv/dsh-plugin-switch#readme",
+  "bugs": {
+    "url": "https://github.com/Attiv/dsh-plugin-switch/issues"
   }
 }
