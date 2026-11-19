@@ -1,0 +1,5 @@
+# Home-level mount for dsh-plugin-switch.
+# Loaded by whatever profile pulls this package into `dsh.profile.bundles`.
+- insert:
+    - id: plugin-switch
+      name: dsh-plugin-switch

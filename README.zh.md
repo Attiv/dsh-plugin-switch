@@ -1,0 +1,42 @@
+# dsh-plugin-switch
+
+在 DSH 里**运行时**列出/停用/启用任意 Loader 条目——插件、MCP 服务器都算，不用改配置文件、不用重启 Host。
+
+## 侧边栏面板（主入口）
+
+客户端向 `dsh-better-sidebar` 注册一个 tab：**「插件开关」**，出现在右侧栏的 `+` 菜单里。面板内容：
+
+- 顶部搜索框（按包名或 id 过滤）+ 刷新按钮；
+- `运行中 / 总数` 计数；
+- 每行：状态点、包名、Loader id、「停用 / 启用」按钮；
+- 点击立即生效，列表自动重载。
+
+不经过对话，也不需要模型参与。
+
+## 工具（可选后备）
+
+没有浏览器面板时（脚本、CLI、headless）仍可用同一个服务的工具：
+
+```
+plugin_switch action=list
+plugin_switch action=disable id=rea-mcp
+plugin_switch action=enable  id=rea-mcp
+```
+
+## 语义
+
+- 停用 = 调 Loader 自己的 `entry.update({ disabled: true })`，dispose 正在运行的 fiber；MCP 客户端随之断开、工具从 registry 消失。
+- 启用 = 反向执行，fiber 重新 apply，工具重新注册。
+- **不写 patch 文件**：YAML 里的注释和手工排版不会被破坏。
+- **默认记住**：每次开关写入 `~/.dsh/plugin-switch-state.json`，Host 下次启动时自动重放，重启后状态还在。
+- 想恢复成配置文件声明的默认值：删掉 `~/.dsh/plugin-switch-state.json` 再重启。
+- 面板里带「已记住」的条目表示它当前的状态来自这个状态文件，而不是 `cordis.patch.yml`。
+- `id` 先精确匹配 id，再精确匹配包名，最后唯一子串匹配；多个候选会报错并列出候选，不瞎猜。
+
+## 安装
+
+```bash
+dsh plugin --profile <profile> add link:/Users/mac/github/dsh-plugin-switch
+```
+
+面板依赖 `dsh-better-sidebar`（peer，可选）。没装时宿主半照常工作，只是没有侧边栏页。
