@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-switch",
-  "version": "0.2.1",
-  "description": "DeepSeek Harness plugin: a sidebar panel that lists every loader entry and lets you stop or start plugins and MCP servers at runtime.",
+  "version": "0.3.0",
+  "description": "Search installed plugins and open their DeepSeek Harness management pages.",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -31,16 +31,10 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "platform": "web"
-    }
-  },
-  "peerDependencies": {
-    "@deepseek-ai/dsh-tools": "^0.1.2-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.5",
-    "dsh-better-sidebar": "*"
-  },
-  "peerDependenciesMeta": {
-    "dsh-better-sidebar": {
-      "optional": true
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
   },
   "devDependencies": {
@@ -53,5 +47,8 @@
   "homepage": "https://github.com/Attiv/dsh-plugin-switch#readme",
   "bugs": {
     "url": "https://github.com/Attiv/dsh-plugin-switch/issues"
+  },
+  "engines": {
+    "dsh": "0.3.0-rc.1"
   }
 }

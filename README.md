@@ -1,5 +1,11 @@
 # dsh-plugin-switch
 
+## DeepSeek Harness Desktop 0.3.0-rc.1
+
+Open **Plugins → Plugin switches**, find an installed extension and choose **Manage**. Its native detail page contains the switches and enforces access and restart policy. This version has no independent sidebar or chat command; it does not expose a management HTTP route, change MCP runtime state directly, or replay the old sidecar. Earlier DSH releases use the repository’s older builds.
+
+### Earlier releases
+
 DeepSeek Harness plugin: a sidebar panel that lists every loader entry — plugins and MCP servers — and stops or starts each one at runtime. No config edits, no Host restart.
 
 ## What you get
