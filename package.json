@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-switch",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Search installed plugins and open their DeepSeek Harness management pages.",
   "type": "module",
   "main": "index.js",
@@ -49,6 +49,6 @@
     "url": "https://github.com/Attiv/dsh-plugin-switch/issues"
   },
   "engines": {
-    "dsh": "0.3.0-rc.1"
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
   }
 }

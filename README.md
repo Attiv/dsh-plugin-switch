@@ -1,6 +1,8 @@
 # dsh-plugin-switch
 
-## DeepSeek Harness Desktop 0.3.0-rc.1
+## DeepSeek Harness Desktop 0.3.x
+
+Targets the Desktop 0.3 API (from 0.3.0-rc.1, before any 0.4 prerelease). Verified against 0.3.0-rc.2; the original adapter was verified on rc.1. Future 0.3 releases must retain these APIs. No compatibility exemption is required.
 
 Open **Plugins → Plugin switches**, find an installed extension and choose **Manage**. Its native detail page contains the switches and enforces access and restart policy. This version has no independent sidebar or chat command; it does not expose a management HTTP route, change MCP runtime state directly, or replay the old sidecar. Earlier DSH releases use the repository’s older builds.
 

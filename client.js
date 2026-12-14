@@ -1,5 +1,6 @@
 function bundleRows(items) {
-  return items.filter(item => item.installed && item.availability === 'profile')
+  return items.filter(item => typeof item?.name === 'string' && item.name.length &&
+    item.installed === true && item.availability === 'profile')
     .map(item => ({ name: item.name, enabled: item.enabled, issue: Boolean(item.error) }))
     .sort((a, b) => a.name.localeCompare(b.name))
 }
@@ -39,9 +40,13 @@ window.__ModuleLoader__.load({
             if (active && request === version) setState({ rows: [], status: 'failed' })
           }
         }
-        const unsubscribe = remote.$on('plugin-manager/changed', refresh)
+        const unsubscribe = typeof remote.$on === 'function'
+          ? remote.$on('plugin-manager/changed', refresh) : undefined
         void refresh()
-        return () => { active = false; unsubscribe() }
+        return () => {
+          active = false
+          if (typeof unsubscribe === 'function') unsubscribe()
+        }
       }, [remote])
       const visible = useMemo(() => {
         const needle = query.trim().toLowerCase()
@@ -63,7 +68,8 @@ window.__ModuleLoader__.load({
             },
             h('span', { style: { flex: 1, overflowWrap: 'anywhere' } }, row.name),
             h('span', { role: 'status' }, t(row.issue ? 'issue' : row.enabled ? 'enabled' : 'disabled')),
-            h('button', { type: 'button', onClick: () => openPackage(row.name),
+            h('button', { type: 'button', disabled: typeof openPackage !== 'function',
+              onClick: () => { if (typeof openPackage === 'function') openPackage(row.name) },
               'aria-label': `${t('manage')}: ${row.name}` }, t('manage')),
             ))),
       )
@@ -72,13 +78,18 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots', 'locale', 'remote', 'remote.pluginManager', 'remoteAccess'],
       apply(ctx) {
+        // Never substitute a private route when the native Plugins API is unavailable.
+        if (typeof ctx.remoteAccess?.whenAccess !== 'function' ||
+            typeof ctx.slots?.inject !== 'function' || typeof ctx.slots?.register !== 'function' ||
+            typeof ctx.locale?.bind !== 'function' || typeof ctx.locale?.register !== 'function' ||
+            typeof ctx.effect !== 'function' || !ctx.remote) return
         ctx.effect(() => ctx.locale.register(NS, locale), 'plugin-switch: locale')
         const t = ctx.locale.bind(NS)
         ctx.remoteAccess.whenAccess('pluginManager/listBundles', () =>
           ctx.slots.inject('plugins.tab', () => ctx.slots.register({
             name: 'plugins.tab', id: 'dsh-plugin-switch:installed', order: 60,
             label: () => t('title'), locale: NS,
-          }, props => h(Panel, { remote: ctx.remote, openPackage: props.openPackage, t }))),
+          }, props => h(Panel, { remote: ctx.remote, openPackage: props?.openPackage, t }))),
         )
       },
     }
